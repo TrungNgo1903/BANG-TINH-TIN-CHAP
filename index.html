@@ -61,16 +61,20 @@ const pmt=(r,n,pv)=>!pv||!n?0:r?pv*r/(1-Math.pow(1+r,-n)):pv/n;
 const kv=(l,x)=>`<div class="kv"><span>${l}</span><b>${x}</b></div>`;
 const fi=(id,l,val,cls='m')=>`<div><label for="${id}">${l}</label><input id="${id}" class="${cls}" value="${val}" ${cls=='m'?'inputmode="numeric"':cls=='d'?'type="date"':'inputmode="decimal"'}></div>`;
 
-$('m').innerHTML=`<div class="card"><h3>Thông tin khoản vay</h3><div class="g">${fi('amt','Số tiền vay (đ)','130.000.000')}${fi('rate','Lãi suất năm (%) – dư nợ giảm dần','24','n')}${fi('yrs','Thời hạn (năm)','5','n')}${fi('dt','Ngày giải ngân','2026-11-01','d')}</div></div>
+$('m').innerHTML=`<div class="card"><h3>Thông tin khoản vay</h3><div class="g">${fi('amt','Số tiền vay (đ)','130.000.000')}${fi('rate','Lãi suất năm (%) – dư nợ giảm dần','24','n')}${fi('yrs','Thời hạn (năm)','5','n')}${fi('dt','Ngày giải ngân','','d')}</div></div>
 <div class="card"><h3>Kết quả</h3><div id="o1"></div></div>
-<div class="card"><h3>Tất toán trước hạn</h3>${fi('k','Tất toán sau kỳ thứ','12','n')}<div id="oe"></div><p class="s">Phí: trước 12 tháng 4%, trước 36 tháng 3%, sau 36 tháng 0% (trên dư nợ gốc còn lại).</p></div>
+<div class="card"><h3>Tất toán trước hạn</h3>${fi('k','Tất toán sau kỳ thứ','','n')}<div id="oe"></div><p class="s">Phí: trước 12 tháng 4%, trước 36 tháng 3%, sau 36 tháng 0% (trên dư nợ gốc còn lại).</p></div>
 <div class="card"><h3>Lịch trả nợ</h3><div class="tw"><table><thead><tr><th>Kỳ</th><th>Ngày</th><th>Dư nợ đầu</th><th>Thanh toán</th><th>Gốc</th><th>Lãi</th><th>Dư nợ cuối</th></tr></thead><tbody id="tb"></tbody></table></div></div>`;
 
 function save(){try{const o={};document.querySelectorAll('input').forEach(e=>o[e.id]=e.value);localStorage.setItem('tinchap1',JSON.stringify(o))}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem('tinchap1'))||{}}catch(e){return{}}}
 
-function run(){
+let ku=false,du=false;
+function run(id){
  const A=v('amt'),r=v('rate')/1200,y=v('yrs'),n=Math.round(y*12),M=pmt(r,n,A);
+ const ke=$('k');if(id==='k')ku=ke.value!=='';if(id==='dt')du=true;
+ if(!n)ke.value='';else if(id==='k'){if(v('k')>n)ke.value=n}else if(!ku||v('k')>n||v('k')<1)ke.value=n;
+ document.querySelector('label[for=k]').textContent='Tất toán sau kỳ thứ'+(n?' (tối đa '+n+')':'');
  let bal=A,ti=0,rows='';const sch=[];
  const d0=$('dt').value?new Date($('dt').value+'T00:00:00'):new Date();
  for(let i=1;i<=n;i++){const it=bal*r,pr=M-it,st=bal;bal-=pr;ti+=it;sch.push(Math.max(bal,0));
@@ -78,14 +82,17 @@ function run(){
   rows+=`<tr><td>${i}</td><td>${d.toLocaleDateString('vi-VN')}</td><td>${F(st)}</td><td>${F(M)}</td><td>${F(pr)}</td><td>${F(it)}</td><td>${F(Math.max(bal,0))}</td></tr>`}
  $('tb').innerHTML=rows;
  $('o1').innerHTML='<div class="hl">'+kv('Thanh toán hàng tháng',F(M)+' đ')+kv('Số kỳ thanh toán',n+' Tháng')+'</div>'+kv('Lãi trung bình hàng tháng',F(ti/n||0)+' đ')+kv('Tổng tiền lãi',F(ti)+' đ')+kv('Tổng chi phí (gốc + lãi)',F(M*n)+' đ')+kv('Lãi suất bình quân/năm',PC(A&&y?ti/A/y:0))+kv('Lãi suất bình quân/tháng',PC(A&&y?ti/A/y/12:0));
- const k=Math.min(Math.max(Math.round(v('k')),1),n||1),rem=n?(k>=n?0:sch[k-1]):0,fee=k<12?.04:k<36?.03:0;
+ const k=n?(v('k')>0?Math.min(Math.max(Math.round(v('k')),1),n):n):0,rem=n?(k>=n?0:sch[k-1]):0,fee=n?(k<12?.04:k<36?.03:0):0;
  $('oe').innerHTML=kv('Dư nợ gốc còn lại',F(rem)+' đ')+kv('Phí tất toán ('+PC(fee)+')',F(rem*fee)+' đ')+kv('Tổng tất toán',F(rem*(1+fee))+' đ');
  save();
 }
 
-document.querySelectorAll('input').forEach(e=>e.addEventListener('input',()=>{if(e.classList.contains('m')){const d=e.value.replace(/\D/g,'');e.value=d?(+d).toLocaleString('vi-VN'):''}run()}));
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',()=>{if(e.classList.contains('m')){const d=e.value.replace(/\D/g,'');e.value=d?(+d).toLocaleString('vi-VN'):''}run(e.id)}));
 $('pf').onclick=()=>{const t=document.title;document.title='Bang_tinh_tin_chap';window.onafterprint=()=>{document.title=t};window.print()};
-$('rs').onclick=()=>{const b=$('rs');if(b.dataset.c){try{localStorage.removeItem('tinchap1')}catch(e){}location.reload();return}b.dataset.c=1;b.textContent='Bấm lại để xóa';setTimeout(()=>{delete b.dataset.c;b.textContent='Đặt lại'},3000)};
-const sv=load();document.querySelectorAll('input').forEach(e=>{if(sv[e.id]!==undefined)e.value=sv[e.id]});
+const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+$('rs').onclick=()=>{['amt','rate','yrs','k'].forEach(i=>$(i).value='');ku=du=false;$('dt').value=today();run()};
+const sv=load();document.querySelectorAll('input').forEach(e=>{if(sv[e.id]!==undefined&&e.id!=='dt'&&e.id!=='k')e.value=sv[e.id]});
+$('dt').value=today();
 run();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!du&&$('dt').value!==today()){$('dt').value=today();run()}});
 </script></body></html>
