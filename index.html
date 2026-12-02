@@ -64,7 +64,7 @@ const pmt=(r,n,pv)=>!pv||!n?0:r?pv*r/(1-Math.pow(1+r,-n)):pv/n;
 const kv=(l,x)=>`<div class="kv"><span>${l}</span><b>${x}</b></div>`;
 const fi=(id,l,val,cls='m')=>`<div><label for="${id}">${l}</label><input id="${id}" class="${cls}" value="${val}" ${cls=='m'?'inputmode="numeric"':cls=='d'?'type="date"':'inputmode="decimal"'}></div>`;
 
-$('m').innerHTML=`<div class="card"><div class="hd"><h3>Thông tin khoản vay</h3><span class="credit">Create by Ngo Thanh Trung</span></div><div class="g">${fi('amt','Số tiền vay (đ)','130.000.000')}${fi('rate','Lãi suất năm (%) – dư nợ giảm dần','24','n')}${fi('yrs','Thời hạn (năm)','5','n')}${fi('dt','Ngày giải ngân','','d')}</div></div>
+$('m').innerHTML=`<div class="card"><div class="hd"><h3>Thông tin khoản vay</h3><span class="credit">Created by Ngo Thanh Trung</span></div><div class="g">${fi('amt','Số tiền vay (đ)','130.000.000')}${fi('rate','Lãi suất năm (%) – dư nợ giảm dần','24','n')}${fi('yrs','Thời hạn (năm)','5','n')}${fi('dt','Ngày giải ngân','','d')}</div></div>
 <div class="card"><h3>Kết quả</h3><div id="o1"></div></div>
 <div class="card"><h3>Tất toán trước hạn</h3>${fi('k','Tất toán sau kỳ thứ','','n')}<div id="oe"></div><p class="s">Phí: trước 12 tháng 4%, trước 36 tháng 3%, sau 36 tháng 0% (trên dư nợ gốc còn lại).</p></div>
 <div class="card"><h3>Lịch trả nợ</h3><div class="tw"><table><thead><tr><th>Kỳ</th><th>Ngày</th><th>Dư nợ đầu</th><th>Thanh toán</th><th>Gốc</th><th>Lãi</th><th>Dư nợ cuối</th></tr></thead><tbody id="tb"></tbody></table></div></div>`;
