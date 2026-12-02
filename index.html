@@ -1,23 +1,23 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b4f9c">
+<meta name="theme-color" content="#c8102e">
 <title>Bảng tính Tín chấp</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🧮%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🎄%3C/text%3E%3C/svg%3E">
 <style>
-:root{--bg:#f4f6fa;--c:#fff;--t:#1b2430;--m:#667085;--b:#dde3ec;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141b;--c:#1a212c;--t:#e8edf5;--m:#98a2b3;--b:#2b3544;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#10141b;--c:#1a212c;--t:#e8edf5;--m:#98a2b3;--b:#2b3544;color-scheme:dark}
+:root{--pg:#0f4a33;--bg:#f6f8f5;--c:#fff;--t:#1b2430;--m:#5b6773;--b:#dfe5dc;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg:#07130d;--bg:#0f1511;--c:#17211a;--t:#eaf2ec;--m:#9bb0a2;--b:#2a3a2f;color-scheme:dark}}
+:root[data-theme="dark"]{--pg:#07130d;--bg:#0f1511;--c:#17211a;--t:#eaf2ec;--m:#9bb0a2;--b:#2a3a2f;color-scheme:dark}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--t);font:15px/1.4 system-ui,sans-serif}
-header{background:#0b4f9c;color:#fff;padding:12px;font-weight:700;font-size:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+body{margin:0;background:var(--pg);color:var(--t);font:15px/1.4 system-ui,sans-serif}
+header{background:linear-gradient(135deg,#c8102e,#8f0b22);color:#fff;font-family:Georgia,'Times New Roman',serif;padding:12px;font-weight:700;font-size:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
 .hb{display:flex;gap:6px;margin-left:auto}
 header button{background:none;border:1px solid #fff8;color:#fff;border-radius:8px;padding:6px 10px;font-size:12px}
-#pf{background:#fff;color:#0b4f9c;border-color:#fff;font-weight:700}
+#pf{background:#fff;color:#c8102e;border-color:#fff;font-weight:700}
 main{padding:12px;max-width:720px;margin:auto}
-.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:12px;margin-bottom:12px}
+.card{background:var(--c);border:1px solid var(--b);border-top:4px solid #c8102e;border-radius:12px;padding:12px;margin-bottom:12px}
 h3{margin:0 0 6px;font-size:15px}
 .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:0 0 6px}
 .hd h3{margin:0}
@@ -28,19 +28,30 @@ input{width:100%;padding:10px;border:1px solid var(--b);border-radius:8px;backgr
 .kv{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--b)}
 .kv:last-child{border:0}.kv b{text-align:right}
 .s{font-size:12px;color:var(--m);margin:6px 0 0}
-.hl{border:2px solid #2f7fd6;background:#d6e6fa;color:#c62828;border-radius:10px;padding:2px 12px;margin-bottom:8px}
-.hl .kv{border-bottom-color:#9cc3ef}
+.hl{border:2px solid #1b8a4a;background:#dcf3e3;color:#c8102e;box-shadow:0 0 0 3px #f5c54299;border-radius:10px;padding:2px 12px;margin-bottom:8px}
+.hl .kv{border-bottom-color:#9fd5b2}
 .hl span{font-weight:700}
 .hl b{font-size:19px;font-weight:800}
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
 th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--b)}
 th:first-child,td:first-child{text-align:center}
+/* Giáng sinh */
+.card:nth-child(even){border-top-color:#14803c}
+input:focus{outline:2px solid #14803c;outline-offset:1px}
+th{background:#c8102e17}
+tbody tr:nth-child(even){background:#14803c10}
+.lights{height:20px;background:linear-gradient(#0000 2px,#f5c54273 0 4px,#0000 0),radial-gradient(circle at 10px 11px,#ff5a5f 0 4px,#0000 5px),radial-gradient(circle at 30px 11px,#4ade80 0 4px,#0000 5px),radial-gradient(circle at 50px 11px,#ffd34d 0 4px,#0000 5px),radial-gradient(circle at 70px 11px,#e8f1ff 0 4px,#0000 5px);background-size:80px 20px;background-repeat:repeat-x}
+.greet{text-align:center;padding:6px 12px 0;color:#ffe08a;font:italic 600 13px Georgia,serif}
+.snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 5px #fff;animation:fall linear infinite,sway ease-in-out infinite alternate}
+@keyframes fall{to{transform:translateY(calc(100vh + 24px))}}
+@keyframes sway{from{translate:-14px 0}to{translate:14px 0}}
 @page{size:A4;margin:12mm}
 @media print{
-:root:root{--bg:#fff;--c:#fff;--t:#000;--m:#444;--b:#bbb;color-scheme:light}
-header{background:none;color:#0b4f9c;padding:0 0 8px;border-bottom:2px solid #0b4f9c;margin-bottom:10px}
-.hb{display:none}
+:root:root{--pg:#fff;--bg:#fff;--c:#fff;--t:#000;--m:#444;--b:#bbb;color-scheme:light}
+header{background:none;color:#c8102e;padding:0 0 8px;border-bottom:2px solid #c8102e;margin-bottom:10px}
+.hb,.snow,.lights,.greet{display:none}
 main{max-width:none;padding:0}
 .card{break-inside:avoid}
 .card:last-child{break-inside:auto}
@@ -53,8 +64,8 @@ input::-webkit-calendar-picker-indicator{display:none}
 .hl{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style></head><body>
-<header>BẢNG TÍNH TÍN CHẤP <span class="hb"><button id="rs">Đặt lại</button><button id="pf">Xuất file PDF</button></span></header>
-<main id="m"></main>
+<header>🎄 BẢNG TÍNH TÍN CHẤP <span class="hb"><button id="rs">Đặt lại</button><button id="pf">Xuất file PDF</button></span></header>
+<div class="lights" aria-hidden="true"></div><div class="greet">🎅 Giáng sinh an lành – Năm mới phát tài lộc 🎁</div><main id="m"></main>
 <script>
 const $=id=>document.getElementById(id);
 const F=n=>isFinite(n)?Math.round(n).toLocaleString('vi-VN'):'–';
@@ -98,4 +109,6 @@ const sv=load();document.querySelectorAll('input').forEach(e=>{if(sv[e.id]!==und
 $('dt').value=today();
 run();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!du&&$('dt').value!==today()){$('dt').value=today();run()}});
+
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const s=document.createElement('div');s.className='snow';s.setAttribute('aria-hidden','true');for(let i=0;i<32;i++){const f=document.createElement('i'),z=Math.random(),w=3+z*5;f.style.cssText=`left:${Math.random()*100}%;width:${w}px;height:${w}px;opacity:${.45+z*.5};animation-duration:${9+(1-z)*11}s,${3+Math.random()*3}s;animation-delay:-${Math.random()*20}s,-${Math.random()*6}s`;s.appendChild(f)}document.body.appendChild(s)}
 </script></body></html>
