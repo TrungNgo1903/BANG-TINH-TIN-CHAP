@@ -5,9 +5,7 @@
 <title>Bảng tính Tín chấp</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🎄%3C/text%3E%3C/svg%3E">
 <style>
-:root{--pg:#0f4a33;--bg:#f6f8f5;--c:#fff;--t:#1b2430;--m:#5b6773;--b:#dfe5dc;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg:#07130d;--bg:#0f1511;--c:#17211a;--t:#eaf2ec;--m:#9bb0a2;--b:#2a3a2f;color-scheme:dark}}
-:root[data-theme="dark"]{--pg:#07130d;--bg:#0f1511;--c:#17211a;--t:#eaf2ec;--m:#9bb0a2;--b:#2a3a2f;color-scheme:dark}
+:root{--pg:#07130d;--bg:#0f1511;--c:#17211a;--t:#eaf2ec;--m:#9bb0a2;--b:#2a3a2f;color-scheme:dark}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
@@ -59,7 +57,6 @@ tbody tr:nth-child(even){background:#14803c10}
 @keyframes tw{from{opacity:.25}to{opacity:1}}
 @keyframes bob{from{translate:0 -6px}to{translate:0 8px}}
 @media(min-width:1000px){.side{display:flex}}
-@media(prefers-reduced-motion:reduce){.bl,.santa{animation:none}}
 @page{size:A4 landscape;margin:0}
 @media print{
 :root:root{--pg:#07130d;--bg:#0f1511;--c:#17211a;--t:#eaf2ec;--m:#9bb0a2;--b:#2a3a2f;color-scheme:dark}
@@ -121,7 +118,7 @@ $('dt').value=today();
 run();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!du&&$('dt').value!==today()){$('dt').value=today();run()}});
 
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const s=document.createElement('div');s.className='snow';s.setAttribute('aria-hidden','true');for(let i=0;i<32;i++){const f=document.createElement('i'),z=Math.random(),w=3+z*5;f.style.cssText=`--y:${(Math.random()*98).toFixed(1)}%;left:${Math.random()*100}%;width:${w}px;height:${w}px;opacity:${.45+z*.5};animation-duration:${9+(1-z)*11}s,${3+Math.random()*3}s;animation-delay:-${Math.random()*20}s,-${Math.random()*6}s`;s.appendChild(f)}document.body.appendChild(s)}
+{const s=document.createElement('div');s.className='snow';s.setAttribute('aria-hidden','true');for(let i=0;i<32;i++){const f=document.createElement('i'),z=Math.random(),w=3+z*5;f.style.cssText=`--y:${(Math.random()*98).toFixed(1)}%;left:${Math.random()*100}%;width:${w}px;height:${w}px;opacity:${.45+z*.5};animation-duration:${9+(1-z)*11}s,${3+Math.random()*3}s;animation-delay:-${Math.random()*20}s,-${Math.random()*6}s`;s.appendChild(f)}document.body.appendChild(s)}
 
 {const C=['#ff5a5f','#ffd34d','#7dd3fc','#fff'],P='80,36 68,58 92,62 58,76 102,76 72,92 92,96 58,112 84,114 106,118 46,128 70,130 96,128 116,132 66,148 94,150 50,166 78,168 108,164 34,186 62,188 92,186 122,184'.split(' ');
 const tree=o=>`<svg class="tree" viewBox="0 0 160 232"><ellipse cx="80" cy="226" rx="70" ry="6" fill="#fff" opacity=".85"/><rect x="70" y="200" width="20" height="26" rx="2" fill="#6b3f1d"/><polygon points="80,98 144,200 16,200" fill="#1f8344"/><polygon points="80,50 126,136 34,136" fill="#27934f"/><polygon points="80,16 112,82 48,82" fill="#2fa35f"/><path d="M52 78Q80 92 108 78M42 126Q80 146 118 126M26 186Q80 212 134 186" fill="none" stroke="#f5c542" stroke-width="2.4" stroke-linecap="round"/>${P.map((p,i)=>{const[x,y]=p.split(',');return `<circle class="bl" cx="${x}" cy="${y}" r="3.4" fill="${C[i%4]}" stroke="${C[i%4]}" stroke-opacity=".35" stroke-width="5" style="animation-delay:-${((i*.37+o)%1.6).toFixed(2)}s"/>`}).join('')}<polygon class="bl" points="80,2 82.7,9.3 90.5,9.6 84.4,14.4 86.5,21.9 80,17.6 73.5,21.9 75.6,14.4 69.5,9.6 77.3,9.3" fill="#ffd34d"/><rect x="30" y="206" width="24" height="18" fill="#d62839"/><rect x="40" y="206" width="4" height="18" fill="#f5c542"/><rect x="104" y="210" width="22" height="14" fill="#3b82f6"/><rect x="113" y="210" width="4" height="14" fill="#f5c542"/></svg>`;
