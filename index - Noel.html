@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c8102e">
+<title>Bảng tính Tín chấp</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🎄%3C/text%3E%3C/svg%3E">
+<style>
+:root{--pg:#0f4a33;--bg:#f6f8f5;--c:#fff;--t:#1b2430;--m:#5b6773;--b:#dfe5dc;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg:#07130d;--bg:#0f1511;--c:#17211a;--t:#eaf2ec;--m:#9bb0a2;--b:#2a3a2f;color-scheme:dark}}
+:root[data-theme="dark"]{--pg:#07130d;--bg:#0f1511;--c:#17211a;--t:#eaf2ec;--m:#9bb0a2;--b:#2a3a2f;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pg);color:var(--t);font:15px/1.4 system-ui,sans-serif}
+header{background:linear-gradient(135deg,#c8102e,#8f0b22);color:#fff;font-family:Georgia,'Times New Roman',serif;padding:12px;font-weight:700;font-size:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.hb{display:flex;gap:6px;margin-left:auto}
+header button{background:none;border:1px solid #fff8;color:#fff;border-radius:8px;padding:6px 10px;font-size:12px}
+#pf{background:#fff;color:#c8102e;border-color:#fff;font-weight:700}
+main{padding:12px;max-width:720px;margin:auto}
+.card{background:var(--c);border:1px solid var(--b);border-top:4px solid #c8102e;border-radius:12px;padding:12px;margin-bottom:12px}
+h3{margin:0 0 6px;font-size:15px}
+.hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:0 0 6px}
+.hd h3{margin:0}
+.credit{margin-left:auto;font-size:11px;font-style:italic;font-weight:400;color:var(--m);white-space:nowrap}
+label{display:block;font-size:12px;color:var(--m);margin:8px 0 2px}
+input{width:100%;padding:10px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t);font:16px system-ui}
+.g{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.kv{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--b)}
+.kv:last-child{border:0}.kv b{text-align:right}
+.s{font-size:12px;color:var(--m);margin:6px 0 0}
+.hl{border:2px solid #1b8a4a;background:#dcf3e3;color:#c8102e;box-shadow:0 0 0 3px #f5c54299;border-radius:10px;padding:2px 12px;margin-bottom:8px}
+.hl .kv{border-bottom-color:#9fd5b2}
+.hl span{font-weight:700}
+.hl b{font-size:19px;font-weight:800}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--b)}
+th:first-child,td:first-child{text-align:center}
+/* Giáng sinh */
+.card:nth-child(even){border-top-color:#14803c}
+input:focus{outline:2px solid #14803c;outline-offset:1px}
+th{background:#c8102e17}
+tbody tr:nth-child(even){background:#14803c10}
+.lights{height:20px;background:linear-gradient(#0000 2px,#f5c54273 0 4px,#0000 0),radial-gradient(circle at 10px 11px,#ff5a5f 0 4px,#0000 5px),radial-gradient(circle at 30px 11px,#4ade80 0 4px,#0000 5px),radial-gradient(circle at 50px 11px,#ffd34d 0 4px,#0000 5px),radial-gradient(circle at 70px 11px,#e8f1ff 0 4px,#0000 5px);background-size:80px 20px;background-repeat:repeat-x}
+.greet{text-align:center;padding:6px 12px 0;color:#ffe08a;font:italic 600 13px Georgia,serif}
+.snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 5px #fff;animation:fall linear infinite,sway ease-in-out infinite alternate}
+@keyframes fall{to{transform:translateY(calc(100vh + 24px))}}
+@keyframes sway{from{translate:-14px 0}to{translate:14px 0}}
+.side{display:none;position:fixed;top:0;bottom:0;width:calc((100vw - 720px)/2 - 16px);flex-direction:column;justify-content:space-between;padding:118px 0 6px;pointer-events:none;z-index:1}
+.side.l{left:0;align-items:flex-end}
+.side.r{right:0;align-items:flex-start;padding-top:210px}
+.side svg{display:block;width:100%}
+.tree{max-width:190px;max-height:56vh}
+.santa{width:100%;max-width:230px;animation:bob 5s ease-in-out infinite alternate}
+.r .santa{animation-delay:-2.5s}
+.r .santa svg{transform:scaleX(-1)}
+.bl{animation:tw 1.6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+@keyframes bob{from{translate:0 -6px}to{translate:0 8px}}
+@media(min-width:1000px){.side{display:flex}}
+@media(prefers-reduced-motion:reduce){.bl,.santa{animation:none}}
+@page{size:A4;margin:12mm}
+@media print{
+:root:root{--pg:#fff;--bg:#fff;--c:#fff;--t:#000;--m:#444;--b:#bbb;color-scheme:light}
+header{background:none;color:#c8102e;padding:0 0 8px;border-bottom:2px solid #c8102e;margin-bottom:10px}
+.hb,.snow,.lights,.greet,.side{display:none}
+main{max-width:none;padding:0}
+.card{break-inside:avoid}
+.card:last-child{break-inside:auto}
+.tw{overflow:visible}
+table{font-size:11px}
+thead{display:table-header-group}
+tr{break-inside:avoid}
+input{border:0;background:none;padding:0;font-size:14px;font-weight:700;color:#000}
+input::-webkit-calendar-picker-indicator{display:none}
+.hl{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head><body>
+<header>🎄 BẢNG TÍNH TÍN CHẤP<span class="hb"><button id="rs">Đặt lại</button><button id="pf">Xuất file PDF</button></span></header>
+<div class="lights" aria-hidden="true"></div><div class="greet">🎅 Giáng sinh an lành – Năm mới phát tài lộc 🎁</div><main id="m"></main>
+<script>
+const $=id=>document.getElementById(id);
+const F=n=>isFinite(n)?Math.round(n).toLocaleString('vi-VN'):'–';
+const PC=n=>(n*100).toFixed(2).replace('.',',')+'%';
+const v=id=>{const e=$(id);return e.classList.contains('m')?parseInt(e.value.replace(/\D/g,''))||0:parseFloat(e.value.replace(',','.'))||0};
+const pmt=(r,n,pv)=>!pv||!n?0:r?pv*r/(1-Math.pow(1+r,-n)):pv/n;
+const kv=(l,x)=>`<div class="kv"><span>${l}</span><b>${x}</b></div>`;
+const fi=(id,l,val,cls='m')=>`<div><label for="${id}">${l}</label><input id="${id}" class="${cls}" value="${val}" ${cls=='m'?'inputmode="numeric"':cls=='d'?'type="date"':'inputmode="decimal"'}></div>`;
+
+$('m').innerHTML=`<div class="card"><div class="hd"><h3>Thông tin khoản vay</h3><span class="credit">Created by Ngo Thanh Trung</span></div><div class="g">${fi('amt','Số tiền vay (đ)','130.000.000')}${fi('rate','Lãi suất năm (%) – dư nợ giảm dần','24','n')}${fi('yrs','Thời hạn (năm)','5','n')}${fi('dt','Ngày giải ngân','','d')}</div></div>
+<div class="card"><h3>Kết quả</h3><div id="o1"></div></div>
+<div class="card"><h3>Tất toán trước hạn</h3>${fi('k','Tất toán sau kỳ thứ','','n')}<div id="oe"></div><p class="s">Phí: trước 12 tháng 4%, trước 36 tháng 3%, sau 36 tháng 0% (trên dư nợ gốc còn lại).</p></div>
+<div class="card"><h3>Lịch trả nợ</h3><div class="tw"><table><thead><tr><th>Kỳ</th><th>Ngày</th><th>Dư nợ đầu</th><th>Thanh toán</th><th>Gốc</th><th>Lãi</th><th>Dư nợ cuối</th></tr></thead><tbody id="tb"></tbody></table></div></div>`;
+
+function save(){try{const o={};document.querySelectorAll('input').forEach(e=>o[e.id]=e.value);localStorage.setItem('tinchap1',JSON.stringify(o))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem('tinchap1'))||{}}catch(e){return{}}}
+
+let ku=false,du=false;
+function run(id){
+ const A=v('amt'),r=v('rate')/1200,y=v('yrs'),n=Math.round(y*12),M=pmt(r,n,A);
+ const ke=$('k');if(id==='k')ku=ke.value!=='';if(id==='dt')du=true;
+ if(!n)ke.value='';else if(id==='k'){if(v('k')>n)ke.value=n}else if(!ku||v('k')>n||v('k')<1)ke.value=n;
+ document.querySelector('label[for=k]').textContent='Tất toán sau kỳ thứ'+(n?' (tối đa '+n+')':'');
+ let bal=A,ti=0,rows='';const sch=[];
+ const d0=$('dt').value?new Date($('dt').value+'T00:00:00'):new Date();
+ for(let i=1;i<=n;i++){const it=bal*r,pr=M-it,st=bal;bal-=pr;ti+=it;sch.push(Math.max(bal,0));
+  const d=new Date(d0.getFullYear(),d0.getMonth()+i,d0.getDate());
+  rows+=`<tr><td>${i}</td><td>${d.toLocaleDateString('vi-VN')}</td><td>${F(st)}</td><td>${F(M)}</td><td>${F(pr)}</td><td>${F(it)}</td><td>${F(Math.max(bal,0))}</td></tr>`}
+ $('tb').innerHTML=rows;
+ $('o1').innerHTML='<div class="hl">'+kv('Thanh toán hàng tháng',F(M)+' đ')+kv('Số kỳ thanh toán',n+' Tháng')+'</div>'+kv('Lãi trung bình hàng tháng',F(ti/n||0)+' đ')+kv('Tổng tiền lãi',F(ti)+' đ')+kv('Tổng chi phí (gốc + lãi)',F(M*n)+' đ')+kv('Lãi suất bình quân/năm',PC(A&&y?ti/A/y:0))+kv('Lãi suất bình quân/tháng',PC(A&&y?ti/A/y/12:0));
+ const k=n?(v('k')>0?Math.min(Math.max(Math.round(v('k')),1),n):n):0,rem=n?(k>=n?0:sch[k-1]):0,fee=n?(k<12?.04:k<36?.03:0):0;
+ $('oe').innerHTML=kv('Dư nợ gốc còn lại',F(rem)+' đ')+kv('Phí tất toán ('+PC(fee)+')',F(rem*fee)+' đ')+kv('Tổng tất toán',F(rem*(1+fee))+' đ');
+ save();
+}
+
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',()=>{if(e.classList.contains('m')){const d=e.value.replace(/\D/g,'');e.value=d?(+d).toLocaleString('vi-VN'):''}run(e.id)}));
+$('pf').onclick=()=>{const t=document.title;document.title='Bang_tinh_tin_chap';window.onafterprint=()=>{document.title=t};window.print()};
+const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+$('rs').onclick=()=>{['amt','rate','yrs','k'].forEach(i=>$(i).value='');ku=du=false;$('dt').value=today();run()};
+const sv=load();document.querySelectorAll('input').forEach(e=>{if(sv[e.id]!==undefined&&e.id!=='dt'&&e.id!=='k')e.value=sv[e.id]});
+$('dt').value=today();
+run();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!du&&$('dt').value!==today()){$('dt').value=today();run()}});
+
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const s=document.createElement('div');s.className='snow';s.setAttribute('aria-hidden','true');for(let i=0;i<32;i++){const f=document.createElement('i'),z=Math.random(),w=3+z*5;f.style.cssText=`left:${Math.random()*100}%;width:${w}px;height:${w}px;opacity:${.45+z*.5};animation-duration:${9+(1-z)*11}s,${3+Math.random()*3}s;animation-delay:-${Math.random()*20}s,-${Math.random()*6}s`;s.appendChild(f)}document.body.appendChild(s)}
+
+{const C=['#ff5a5f','#ffd34d','#7dd3fc','#fff'],P='80,36 68,58 92,62 58,76 102,76 72,92 92,96 58,112 84,114 106,118 46,128 70,130 96,128 116,132 66,148 94,150 50,166 78,168 108,164 34,186 62,188 92,186 122,184'.split(' ');
+const tree=o=>`<svg class="tree" viewBox="0 0 160 232"><ellipse cx="80" cy="226" rx="70" ry="6" fill="#fff" opacity=".85"/><rect x="70" y="200" width="20" height="26" rx="2" fill="#6b3f1d"/><polygon points="80,98 144,200 16,200" fill="#1f8344"/><polygon points="80,50 126,136 34,136" fill="#27934f"/><polygon points="80,16 112,82 48,82" fill="#2fa35f"/><path d="M52 78Q80 92 108 78M42 126Q80 146 118 126M26 186Q80 212 134 186" fill="none" stroke="#f5c542" stroke-width="2.4" stroke-linecap="round"/>${P.map((p,i)=>{const[x,y]=p.split(',');return `<circle class="bl" cx="${x}" cy="${y}" r="3.4" fill="${C[i%4]}" stroke="${C[i%4]}" stroke-opacity=".35" stroke-width="5" style="animation-delay:-${((i*.37+o)%1.6).toFixed(2)}s"/>`}).join('')}<polygon class="bl" points="80,2 82.7,9.3 90.5,9.6 84.4,14.4 86.5,21.9 80,17.6 73.5,21.9 75.6,14.4 69.5,9.6 77.3,9.3" fill="#ffd34d"/><rect x="30" y="206" width="24" height="18" fill="#d62839"/><rect x="40" y="206" width="4" height="18" fill="#f5c542"/><rect x="104" y="210" width="22" height="14" fill="#3b82f6"/><rect x="113" y="210" width="4" height="14" fill="#f5c542"/></svg>`;
+const SANTA=`<svg viewBox="0 0 200 120"><g fill="#ffe08a"><circle class="bl" cx="46" cy="88" r="3"/><circle class="bl" cx="34" cy="94" r="2.4" style="animation-delay:-.5s"/><circle class="bl" cx="23" cy="98" r="1.8" style="animation-delay:-1s"/><circle class="bl" cx="13" cy="101" r="1.3" style="animation-delay:-1.3s"/></g><path d="M72 94L50 106M82 96L58 112M130 94L152 108M136 88L162 100" stroke="#7a5230" stroke-width="5.5" stroke-linecap="round" fill="none"/><ellipse cx="100" cy="80" rx="40" ry="19" fill="#a97444"/><path d="M128 70L150 44L164 52L142 92Z" fill="#a97444"/><circle cx="58" cy="72" r="5" fill="#fff"/><path d="M128 68Q118 88 110 99" stroke="#d62839" stroke-width="3" fill="none"/><ellipse cx="166" cy="46" rx="15" ry="9" fill="#a97444" transform="rotate(20 166 46)"/><path d="M156 40L150 30L162 36Z" fill="#7a5230"/><path d="M161 38L158 16M158 25L149 20M159 19L168 13M168 40L174 18M173 26L182 21M174 20L168 14" stroke="#5a3a1c" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="168" cy="42" r="1.8" fill="#222"/><circle class="bl" cx="180" cy="51" r="5.5" fill="#ff3030"/><circle cx="141" cy="62" r="3.5" fill="#f5c542"/><ellipse cx="72" cy="52" rx="14" ry="16" fill="#b9722f"/><path d="M64 38Q72 32 80 38" stroke="#7c4a1c" stroke-width="3" fill="none"/><rect x="88" y="52" width="14" height="22" rx="6" fill="#c81d2f"/><ellipse cx="97" cy="76" rx="9" ry="4.5" fill="#222"/><ellipse cx="102" cy="44" rx="16" ry="20" fill="#d62839"/><rect x="86" y="50" width="32" height="5" fill="#222"/><rect x="98" y="49" width="8" height="7" fill="#f5c542"/><path d="M110 38L128 48" stroke="#d62839" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="49" r="4" fill="#333"/><path d="M146 55Q138 44 130 49" stroke="#f5c542" stroke-width="1.6" fill="none"/><circle cx="102" cy="22" r="10" fill="#ffd7b0"/><path d="M91 21Q102 58 113 21Q102 28 91 21Z" fill="#fff"/><circle cx="98" cy="22" r="1.2" fill="#222"/><circle cx="106" cy="22" r="1.2" fill="#222"/><circle cx="102" cy="25" r="2" fill="#f4a58a"/><path d="M91 16Q96 -4 116 8L113 16Z" fill="#d62839"/><rect x="90" y="13" width="24" height="6" rx="3" fill="#fff"/><circle cx="118" cy="9" r="4.5" fill="#fff"/></svg>`;
+for(const c of['l','r']){const d=document.createElement('div');d.className='side '+c;d.setAttribute('aria-hidden','true');d.innerHTML='<div class="santa">'+SANTA+'</div>'+tree(c=='r'?0.7:0);document.body.appendChild(d)}}
+</script></body></html>
